@@ -1,0 +1,75 @@
+<div class="products-container">
+  <mat-card class="filters-card">
+    <mat-card-content>
+      <div class="filters-row">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search Products</mat-label>
+          <input matInput [(ngModel)]="searchQuery" (keyup)="onSearch()" placeholder="Search by name or category">
+          <button mat-icon-button matSuffix (click)="resetSearch()" *ngIf="searchQuery">
+            <mat-icon>close</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="category-field">
+          <mat-label>Filter by Category</mat-label>
+          <mat-select [(ngModel)]="selectedCategory" (selectionChange)="onCategoryChange()">
+            <mat-option value="">All Categories</mat-option>
+            <mat-option *ngFor="let category of categories" [value]="category">
+              {{ category }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <div *ngIf="loading" class="loading-spinner">
+    <mat-spinner></mat-spinner>
+    <p>Loading products...</p>
+  </div>
+
+  <div *ngIf="error && !loading" class="error-message">
+    {{ error }}
+    <button mat-raised-button color="primary" (click)="loadProducts()">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && filteredProducts.length === 0" class="no-products">
+    <mat-icon>shopping_cart</mat-icon>
+    <p>No products found</p>
+  </div>
+
+  <div class="products-grid">
+    <mat-card *ngFor="let product of filteredProducts" class="product-card">
+      <mat-card-header>
+        <mat-card-title>{{ product.name }}</mat-card-title>
+        <mat-card-subtitle>{{ product.category }}</mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <div class="price">${{ product.price.toFixed(2) }}</div>
+        <div class="stock" [ngClass]="{ 'low-stock': product.stockQuantity < 10 }">
+          <span>Stock: {{ product.stockQuantity }}</span>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <mat-form-field appearance="fill" class="quantity-field">
+          <mat-label>Qty</mat-label>
+          <mat-select [(ngModel)]="selectedQuantities[product.productId]" [ngValue]="1">
+            <mat-option *ngFor="let qty of getQuantityOptions(product)" [value]="qty">
+              {{ qty }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        
+        <button mat-raised-button color="primary" 
+                (click)="addToCart(product)" 
+                [disabled]="product.stockQuantity === 0"
+                class="add-to-cart-btn">
+          <mat-icon>add_shopping_cart</mat-icon>
+          Add to Cart
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

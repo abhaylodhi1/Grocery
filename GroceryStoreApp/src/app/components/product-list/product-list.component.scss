@@ -1,0 +1,143 @@
+.products-container {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  .filters-card {
+    margin-bottom: 30px;
+
+    .filters-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+
+      .search-field,
+      .category-field {
+        flex: 1;
+        min-width: 200px;
+      }
+    }
+  }
+
+  .loading-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    flex-direction: column;
+    gap: 20px;
+    color: #999;
+  }
+
+  .error-message {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 20px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .no-products {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+
+    mat-icon {
+      font-size: 60px;
+      width: 60px;
+      height: 60px;
+      opacity: 0.5;
+    }
+
+    p {
+      font-size: 18px;
+      margin-top: 20px;
+    }
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      mat-card-header {
+        padding: 16px 16px 0;
+
+        mat-card-title {
+          font-size: 18px;
+          font-weight: 500;
+        }
+
+        mat-card-subtitle {
+          color: #999;
+          font-size: 13px;
+        }
+      }
+
+      mat-card-content {
+        padding: 16px;
+
+        .price {
+          font-size: 24px;
+          font-weight: bold;
+          color: #667eea;
+          margin-bottom: 10px;
+        }
+
+        .stock {
+          font-size: 14px;
+          color: #4caf50;
+          font-weight: 500;
+
+          &.low-stock {
+            color: #ff9800;
+          }
+        }
+      }
+
+      mat-card-actions {
+        display: flex;
+        gap: 10px;
+        padding: 16px;
+        justify-content: space-between;
+        align-items: center;
+
+        .quantity-field {
+          flex: 0 1 80px;
+          margin: 0;
+        }
+
+        .add-to-cart-btn {
+          flex: 1;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+  }
+
+  .filters-row {
+    flex-direction: column;
+
+    .search-field,
+    .category-field {
+      width: 100%;
+    }
+  }
+}

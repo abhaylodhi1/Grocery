@@ -1,0 +1,72 @@
+<div class="order-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Place Your Order</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="order-content">
+        <div class="form-section">
+          <h3>Shipping Information</h3>
+          <form [formGroup]="orderForm" (ngSubmit)="onSubmit()">
+            <mat-form-field appearance="fill" class="full-width">
+              <mat-label>Customer Name</mat-label>
+              <input matInput formControlName="customerName" required placeholder="Enter your full name">
+              <mat-error *ngIf="f.customerName.hasError('required')">
+                Customer name is required
+              </mat-error>
+              <mat-error *ngIf="f.customerName.hasError('minlength')">
+                Name must be at least 2 characters
+              </mat-error>
+            </mat-form-field>
+
+            <div *ngIf="error" class="error-message">
+              {{ error }}
+            </div>
+
+            <div class="form-actions">
+              <button mat-raised-button (click)="goBackToCart()">
+                <mat-icon>arrow_back</mat-icon>
+                Back to Cart
+              </button>
+              <button mat-raised-button color="primary" type="submit" [disabled]="loading">
+                <span *ngIf="!loading">Place Order</span>
+                <span *ngIf="loading">
+                  <mat-spinner diameter="20"></mat-spinner> Processing...
+                </span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="order-summary-section">
+          <h3>Order Summary</h3>
+          <mat-card class="summary-card">
+            <mat-card-content>
+              <div class="order-items">
+                <div *ngFor="let item of cartItems" class="order-item">
+                  <div class="item-info">
+                    <span class="item-name">{{ item.name }}</span>
+                    <span class="item-qty">x{{ item.quantity }}</span>
+                  </div>
+                  <div class="item-price">${{ (item.quantity * item.price).toFixed(2) }}</div>
+                </div>
+              </div>
+
+              <mat-divider></mat-divider>
+
+              <div class="order-total">
+                <span>Total Amount:</span>
+                <span class="total-amount">${{ totalAmount.toFixed(2) }}</span>
+              </div>
+
+              <div class="items-count">
+                <small>{{ cartItems.length }} item(s) in order</small>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
