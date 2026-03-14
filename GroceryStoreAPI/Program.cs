@@ -59,7 +59,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngularApp", builder =>
     {
-        builder.WithOrigins("http://localhost:8081", "http://0.0.0.0:8081", "http://127.0.0.1:8081")
+        builder.WithOrigins("http://localhost:8081", "http://0.0.0.0:8081", "http://127.0.0.1:8081", "https://8081-bfcabf344245803aeddabeabacbaeffone.premiumproject.examly.io")
             .AllowAnyMethod()
             .AllowAnyHeader();
     });

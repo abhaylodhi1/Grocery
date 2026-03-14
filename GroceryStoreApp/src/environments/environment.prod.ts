@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'http://localhost:8080/api'
+  apiUrl: 'https://8080-bfcabf344245803aeddabeabacbaeffone.premiumproject.examly.io/api'
 };

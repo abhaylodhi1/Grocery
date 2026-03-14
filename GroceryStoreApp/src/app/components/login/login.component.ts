@@ -24,6 +24,12 @@ export class LoginComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    // If already logged in, redirect to products
+    if (this.authService.isLoggedIn()) {
+      this.router.navigate(['/products']);
+      return;
+    }
+
     this.loginForm = this.formBuilder.group({
       username: ['admin', Validators.required],
       password: ['password', Validators.required]
@@ -36,6 +42,7 @@ export class LoginComponent implements OnInit {
 
   onSubmit(): void {
     this.submitted = true;
+    this.error = '';
 
     if (this.loginForm.invalid) {
       return;
@@ -46,6 +53,7 @@ export class LoginComponent implements OnInit {
       (response: any) => {
         if (response.token) {
           this.authService.saveToken(response.token);
+          this.loading = false;
           this.router.navigate([this.returnUrl]);
         } else {
           this.error = response.message || 'Login failed';
@@ -53,7 +61,8 @@ export class LoginComponent implements OnInit {
         }
       },
       (error: any) => {
-        this.error = error?.error?.message || 'Login failed';
+        console.error('Login error:', error);
+        this.error = error?.error?.message || error?.message || 'Login failed. Please check your credentials.';
         this.loading = false;
       }
     );
