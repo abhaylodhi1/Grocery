@@ -44,7 +44,7 @@ export class LoginComponent implements OnInit {
     this.loading = true;
     this.authService.login(this.f.username.value, this.f.password.value).subscribe(
       (response: any) => {
-        if (response.success) {
+        if (response.token) {
           this.authService.saveToken(response.token);
           this.router.navigate([this.returnUrl]);
         } else {

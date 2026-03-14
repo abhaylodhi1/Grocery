@@ -1,0 +1,88 @@
+/* Global Styles */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #f5f5f5;
+}
+
+app-root {
+  display: block;
+}
+
+/* Material Theme */
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+/* Global Styles */
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+/* Error Message */
+.error-message {
+  color: #d32f2f;
+  padding: 16px;
+  background-color: #ffebee;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+/* Success Message */
+.success-message {
+  color: #388e3c;
+  padding: 16px;
+  background-color: #e8f5e9;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+/* Form Styles */
+.full-width {
+  width: 100%;
+}
+
+mat-form-field {
+  margin-bottom: 16px;
+}
+
+/* Button Styles */
+button[mat-raised-button] {
+  margin-right: 8px;
+}
+
+/* Card Styles */
+mat-card {
+  margin-bottom: 16px;
+}
+
+mat-card-header {
+  margin-bottom: 16px;
+}
+
+/* Table Styles */
+table {
+  width: 100%;
+}
+
+/* Grid Layouts */
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
