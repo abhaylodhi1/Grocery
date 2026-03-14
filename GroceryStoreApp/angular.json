@@ -7,7 +7,7 @@
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
-          "style": "scss"
+          "style": "css"
         }
       },
       "root": "",
@@ -27,7 +27,7 @@
               "src/assets"
             ],
             "styles": [
-              "src/styles.scss",
+              "src/styles.css",
               "node_modules/@angular/material/prebuilt-themes/indigo-pink.css"
             ],
             "scripts": []
@@ -44,7 +44,6 @@
               "outputHashing": "all",
               "sourceMap": false,
               "namedChunks": false,
-              "lazyModuleNames": true,
               "aot": true,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -66,5 +65,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "c6246886-df28-4014-8938-09363fed36b0"
   }
 }
